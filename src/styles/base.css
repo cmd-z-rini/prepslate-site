@@ -1,0 +1,200 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("assets/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: block;
+}
+/* One rule, taken from the app: the interface is ink on paper, and only ideas have colour */
+:root {
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --paper: #fff;
+  --ink: #161514;
+  --soft: #6b675f;
+  --line: #e4e1da;
+  --night: #0f0f0e;
+  --yellow: #ffcb1f;
+  --coral: #ff8466;
+  --blue: #6fb2ff;
+  --violet: #ab8dff;
+  --green: #5fce82;
+  --stone: #cfc8ba;
+  --pad: max(4vw, 18px);
+  --wide: 1280px;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.5 "Instrument Sans",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(42px, 6.2vw, 92px);
+}
+h2 {
+  font-size: clamp(36px, 4.9vw, 72px);
+}
+h3 {
+  font-size: clamp(20px, 1.6vw, 23px);
+  font-weight: 550;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+}
+.lead {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.45;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+.wrap {
+  max-width: calc(var(--wide) + 2 * var(--pad));
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+.sec {
+  padding-block: clamp(90px, 11vw, 176px);
+}
+.mid {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 550;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+.btn:hover {
+  background: #3a3834;
+}
+.btn.l {
+  background: #1615140f;
+  color: inherit;
+}
+.btn.l:hover {
+  background: #1615141c;
+}
+.btn.w {
+  background: #fff;
+  color: var(--ink);
+}
+.btn.w:hover {
+  background: #e9e7e1;
+}
+.go {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.btn:focus-visible {
+  border-radius: 99px;
+}
+.dark :focus-visible,
+.night :focus-visible {
+  outline-color: #fff;
+}
+.note {
+  --c: var(--yellow);
+  --f: 0%;
+  background: color-mix(in srgb, var(--c) var(--f), #fff);
+  border-radius: 12px;
+  outline: 0 dashed transparent;
+  transition:
+    background-color 0.35s,
+    box-shadow 0.35s;
+}
+.note[data-l="1"] {
+  --f: 7%;
+}
+.note[data-l="2"] {
+  --f: 24%;
+}
+.note[data-l="3"] {
+  --f: 52%;
+}
+.note[data-l="4"] {
+  --f: 80%;
+  box-shadow: 0 8px 18px -10px #0005;
+}
+.note[data-l="5"] {
+  --f: 100%;
+  box-shadow: 0 20px 34px -18px #0007;
+}
+.note[data-l="1"],
+.note[data-l="2"] {
+  outline: 1.5px dashed color-mix(in srgb, var(--c) 60%, var(--ink));
+  outline-offset: -1.5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

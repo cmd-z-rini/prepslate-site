@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PrepSlate</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A free whiteboard that shows which parts of your idea are solid and which are guesses, before anyone builds on them."
+    />
+    <meta property="og:title" content="PrepSlate: find out how sure you really are" />
+    <meta
+      property="og:description"
+      content="Every idea looks solid until someone builds on it. See which parts are guesses while they're cheap to fix."
+    />
+    <meta name="theme-color" content="#f6f5f2" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23fff'/%3E%3Crect x='4' y='9' width='12' height='12' rx='2' fill='none' stroke='%231a1917' stroke-width='1.8' stroke-dasharray='2.6 2.1'/%3E%3Crect x='10' y='5' width='12' height='12' rx='2' fill='%231a1917'/%3E%3C/svg%3E"
+    />
+    <!-- styles -->
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a class="logo" href="#film"
+        ><svg width="25" height="25" viewBox="0 0 26 26" aria-hidden="true">
+          <rect
+            x="2"
+            y="7"
+            width="15"
+            height="15"
+            rx="2.5"
+            fill="none"
+            stroke="#161514"
+            stroke-width="1.75"
+            stroke-dasharray="3.2 2.6"
+          />
+          <rect x="9" y="3" width="15" height="15" rx="2.5" fill="#161514" /></svg
+        >PrepSlate</a
+      >
+      <a class="nl" href="#inside">Product</a><a class="nl" href="#try">Features</a
+      ><a class="nl" href="#who">Who it’s for</a><a class="nl" href="#faq">Questions</a>
+      <a class="btn" href="https://prepslate.vercel.app/">Open a board</a>
+    </nav>
+    <header id="film">
+      <div id="hold">
+        <div id="stage">
+          <img src="assets/poster.webp" alt="" /><canvas
+            role="img"
+            aria-label="A phone standing on a tower of blocks. Each block is something believed about the idea. As you scroll the lights go down, the guesses turn to glass, the tower falls, the blocks lie flat on a board, and the solid ones are rebuilt."
+          ></canvas>
+          <div id="rail" role="group" aria-label="Scenes"></div>
+        </div>
+      </div>
+      <section class="ch hero" style="--h: 1.1">
+        <div>
+          <h1 style="align-self: center; text-align: center">Find out how sure you really are.</h1>
+          <p class="lead" style="align-self: center; text-align: center; max-width: 31em">
+            Every idea looks solid until someone builds on it. PrepSlate shows you which parts are guesses,
+            while they’re still cheap to fix.
+          </p>
+          <div class="go">
+            <a class="btn" href="https://prepslate.vercel.app/">Open a board</a
+            ><a class="btn l" href="#inside" id="see">See what it’s standing on</a>
+          </div>
+        </div>
+      </section>
+      <section class="ch side" style="--h: 1.1">
+        <div>
+          <h2>You, Priya and Jon have an idea.</h2>
+          <p class="lead">
+            An app that helps Maya, a barista, find extra shifts. Every block under the phone is something the
+            three of you believe.
+          </p>
+          <ul class="cast">
+            <li><b style="--c: var(--yellow)">Y</b>You</li>
+            <li><b style="--c: var(--blue)">P</b>Priya</li>
+            <li><b style="--c: var(--green)">J</b>Jon</li>
+          </ul>
+        </div>
+      </section>
+      <section class="ch side" style="--h: 1.1">
+        <div>
+          <h2>Four of those are guesses.</h2>
+          <p class="lead">
+            They sounded right, so nobody checked. In daylight they looked as solid as all the others.
+          </p>
+        </div>
+      </section>
+      <section class="ch side" style="--h: 1.5">
+        <div>
+          <h2>You build it anyway.</h2>
+          <p class="lead">The guesses give way first. Then everything that was resting on them comes down.</p>
+        </div>
+      </section>
+      <section class="ch top" style="--h: 1.5">
+        <div>
+          <h2>So start again, on a board.</h2>
+          <p class="lead">
+            The same thirteen beliefs, laid out by the question each one answers. The dashed ones are your
+            guesses.
+          </p>
+        </div>
+      </section>
+      <section class="ch top" style="--h: 1.7">
+        <div>
+          <h2>Say how sure you are.</h2>
+          <p class="lead">
+            The surer you are, the more solid it gets. <span class="live">Press a block to change it.</span>
+          </p>
+          <div class="scale" aria-label="The five ratings">
+            <span class="note" data-l="1">Guess</span><span class="note" data-l="2">Hunch</span
+            ><span class="note" data-l="3">Leaning</span><span class="note" data-l="4">Sure</span
+            ><span class="note" data-l="5">Certain</span>
+          </div>
+        </div>
+      </section>
+      <section class="ch side" style="--h: 1.7">
+        <div>
+          <h2>Priya isn’t so sure.</h2>
+          <p class="lead">
+            You each rate the same belief in private. The surer the person, the taller their block. A gap this
+            wide is worth a talk before anyone builds.
+          </p>
+          <div class="gap" id="gap">
+            <p class="claim">Maya cares more about distance than pay.</p>
+            <p class="st" id="st" aria-live="polite">Priya has doubts, so she speaks first.</p>
+            <button type="button" class="btn" id="settle">Talk it through</button
+            ><small class="live">Or press a block to change someone’s rating</small>
+          </div>
+        </div>
+      </section>
+      <section class="ch side" style="--h: 3">
+        <div>
+          <h2>Now build it again.</h2>
+          <p class="lead">
+            Only what held up goes into the tower. The guesses wait on the ground, marked “ask first”, so
+            nobody builds on them by accident.
+          </p>
+          <div class="go"><a class="btn" href="https://prepslate.vercel.app/">Open a board</a></div>
+        </div>
+      </section>
+    </header>
+    <div id="tag" role="status"></div>
+
+    <main>
+      <section id="inside" class="sec">
+        <div class="wrap">
+          <div class="mid">
+            <h2>Your whole idea, on one board.</h2>
+            <p class="lead" style="max-width: 32em">
+              No blank page. Each section asks its own question, and every answer carries how sure you are of
+              it.
+            </p>
+            <div class="tabs" role="tablist" id="tabs">
+              <button role="tab" aria-controls="v0" id="t0">Lay it out</button
+              ><button role="tab" aria-controls="v1" id="t1">Check it</button
+              ><button role="tab" aria-controls="v2" id="t2">See gaps</button
+              ><button role="tab" aria-controls="v3" id="t3">Hand over</button>
+            </div>
+          </div>
+          <div class="view" id="view">
+            <figure class="on" id="v0" role="tabpanel" aria-labelledby="t0">
+              <div class="pic">
+                <div class="fr">
+                  <div class="in">
+                    <img
+                      src="assets/app-board.webp"
+                      width="1700"
+                      height="1025"
+                      alt="A PrepSlate board with sections for the ask, who it’s for, what’s going wrong, what to build and the limits, filled with coloured notes"
+                    /><i style="left: 14%; top: 39.6%" aria-hidden="true">1</i
+                    ><i style="left: 39%; top: 35.2%" aria-hidden="true">2</i
+                    ><i style="left: 73.1%; top: 45%" aria-hidden="true">3</i>
+                  </div>
+                </div>
+                <ol class="tips">
+                  <li class="b" style="--x: 14%; --y: 39.6%; --n: 0">
+                    <span>Each box asks one simple question</span>
+                  </li>
+                  <li class="b" style="--x: 39%; --y: 35.2%; --n: 1">
+                    <span>The bars show how sure you are</span>
+                  </li>
+                  <li class="r" style="--x: 73.1%; --y: 45%; --n: 2">
+                    <span>This line ties a fix to its problem</span>
+                  </li>
+                </ol>
+              </div>
+              <figcaption>New notes line themselves up, so you can keep thinking.</figcaption>
+            </figure>
+            <figure id="v1" role="tabpanel" aria-labelledby="t1">
+              <div class="pic">
+                <div class="fr">
+                  <div class="in">
+                    <img
+                      src="assets/app-check.webp"
+                      width="1700"
+                      height="1025"
+                      alt="A split note with three people’s ratings shown on a scale from guess to certain"
+                    /><i style="left: 62.5%; top: 27%" aria-hidden="true">1</i
+                    ><i style="left: 29.4%; top: 58.9%" aria-hidden="true">2</i
+                    ><i style="left: 69.6%; top: 68.7%" aria-hidden="true">3</i>
+                  </div>
+                </div>
+                <ol class="tips">
+                  <li class="r" style="--x: 62.5%; --y: 27%; --n: 0">
+                    <span>Three people rated this differently</span>
+                  </li>
+                  <li class="l" style="--x: 29.4%; --y: 58.9%; --n: 1">
+                    <span>The least sure person talks first</span>
+                  </li>
+                  <li class="r" style="--x: 69.6%; --y: 68.7%; --n: 2">
+                    <span>Dark bars are the ones people picked</span>
+                  </li>
+                </ol>
+              </div>
+              <figcaption>One note at a time, with everyone’s ratings side by side.</figcaption>
+            </figure>
+            <figure id="v2" role="tabpanel" aria-labelledby="t2">
+              <div class="pic">
+                <div class="fr">
+                  <div class="in">
+                    <img
+                      src="assets/app-insights.webp"
+                      width="1700"
+                      height="1025"
+                      alt="The insights panel, listing the biggest disagreement, the shakiest part and the firmest part"
+                    /><i style="left: 69.1%; top: 30.8%" aria-hidden="true">1</i
+                    ><i style="left: 69.1%; top: 41.8%" aria-hidden="true">2</i
+                    ><i style="left: 69.1%; top: 61.5%" aria-hidden="true">3</i>
+                  </div>
+                </div>
+                <ol class="tips">
+                  <li class="l" style="--x: 69.1%; --y: 30.8%; --n: 0">
+                    <span>Talk about this one first</span>
+                  </li>
+                  <li class="l" style="--x: 69.1%; --y: 41.8%; --n: 1">
+                    <span>Look into this before you build</span>
+                  </li>
+                  <li class="l" style="--x: 69.1%; --y: 61.5%; --n: 2">
+                    <span>You may not need these ideas</span>
+                  </li>
+                </ol>
+              </div>
+              <figcaption>Your biggest disagreement, your shakiest part and your firmest one.</figcaption>
+            </figure>
+            <figure id="v3" role="tabpanel" aria-labelledby="t3">
+              <div class="pic">
+                <div class="fr">
+                  <div class="in">
+                    <img
+                      src="assets/app-brief.webp"
+                      width="1700"
+                      height="1025"
+                      alt="The finished brief, with each line marked solid, flexible or ask first"
+                    /><i style="left: 69.1%; top: 31.3%" aria-hidden="true">1</i
+                    ><i style="left: 69.1%; top: 68.8%" aria-hidden="true">2</i
+                    ><i style="left: 69.1%; top: 88%" aria-hidden="true">3</i>
+                  </div>
+                </div>
+                <ol class="tips">
+                  <li class="l" style="--x: 69.1%; --y: 31.3%; --n: 0">
+                    <span>Settle these before you build</span>
+                  </li>
+                  <li class="l" style="--x: 69.1%; --y: 68.8%; --n: 1">
+                    <span>Solid means safe to build on</span>
+                  </li>
+                  <li class="l" style="--x: 69.1%; --y: 88%; --n: 2">
+                    <span>Hand the whole brief to your AI tool</span>
+                  </li>
+                </ol>
+              </div>
+              <figcaption>A brief with every line marked solid, flexible or ask first.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="sec">
+        <div class="wrap">
+          <div class="mid">
+            <h2>Made to find the weak spot.</h2>
+            <p class="lead">Go on, these all work.</p>
+          </div>
+          <div class="bento">
+            <div class="cell a" id="try">
+              <h3>Rate your own idea</h3>
+              <p>Write one thing you believe about it. Then be honest.</p>
+              <div class="note" id="big" data-l="2">
+                <textarea
+                  id="claim"
+                  rows="2"
+                  maxlength="90"
+                  aria-label="One thing you believe about your idea"
+                  placeholder="Type it here"
+                >
+People will pay for this.</textarea>
+                <p id="say" aria-live="polite"></p>
+              </div>
+              <div id="lv" role="group" aria-label="How sure are you?">
+                <button type="button" class="note" data-l="1" id="lv1">Guess</button
+                ><button type="button" class="note" data-l="2" id="lv2">Hunch</button
+                ><button type="button" class="note" data-l="3" id="lv3">Leaning</button
+                ><button type="button" class="note" data-l="4" id="lv4">Sure</button
+                ><button type="button" class="note" data-l="5" id="lv5">Certain</button>
+              </div>
+            </div>
+            <div class="cell b">
+              <h3>Ratings stay hidden until everyone’s in</h3>
+              <p>So nobody just agrees with the loudest person.</p>
+              <div class="hand" id="hand">
+                <span style="--i: 0; --p: var(--blue)"
+                  ><i><u>P</u>Priya</i
+                  ><i class="note" data-l="2"
+                    ><em><u>P</u>Priya</em>Hunch</i
+                  ></span
+                ><span style="--i: 1; --p: var(--green)"
+                  ><i><u>J</u>Jon</i
+                  ><i class="note" data-l="4"
+                    ><em><u>J</u>Jon</em>Sure</i
+                  ></span
+                ><span style="--i: 2; --p: var(--yellow)"
+                  ><i><u>Y</u>You</i
+                  ><i class="note" data-l="5"
+                    ><em><u style="background: #fff">Y</u>You</em>Certain</i
+                  ></span
+                >
+              </div>
+              <button class="btn" type="button" id="flip">Show the ratings</button>
+            </div>
+            <div class="cell c dark">
+              <h3>A brief that admits what it doesn’t know</h3>
+              <p>An AI will build a guess as happily as a fact. So every line says which it is.</p>
+              <ul class="br">
+                <li>Show pay on every row<b>Build</b></li>
+                <li>Works on a cheap phone<b>Build</b></li>
+                <li>Open on the last sort she used<b class="f">Flexible</b></li>
+                <li>Save a shift for later<b class="q">Ask first</b></li>
+              </ul>
+              <button class="btn w" id="copy" type="button">Copy for your AI</button>
+            </div>
+            <div class="cell d">
+              <h3>Tie every idea to a problem</h3>
+              <p>
+                Draw a line from the problem to its fix. An idea with no line may not be needed. Drag these
+                around.
+              </p>
+              <div id="play">
+                <svg id="wire" aria-hidden="true">
+                  <path id="w1" />
+                  <path id="w2" />
+                </svg>
+                <div class="note" data-l="4" style="--c: var(--coral); left: 5%; top: 12%" id="n0">
+                  She opens every listing to see the pay
+                </div>
+                <div class="note" data-l="5" style="left: 58%; top: 32%" id="n1">Show pay on every row</div>
+                <div class="note" data-l="1" style="left: 14%; top: 58%" id="n2">
+                  Save a shift for later<small>No problem attached</small>
+                </div>
+              </div>
+            </div>
+            <div class="cell e">
+              <h3>Stuck? Start from a shape</h3>
+              <p>
+                Personas, journeys, how-might-we, Crazy 8s, even phone and web screens. Every box tells you
+                what goes in it.
+              </p>
+              <div class="belt">
+                <ul id="belt">
+                  <!-- include shapes.html -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="who" class="sec">
+        <div class="wrap">
+          <div class="mid"><h2>For anyone about to build something.</h2></div>
+          <ul class="uses">
+            <li>
+              <h3>On your own</h3>
+              <p>Know whether an idea holds before you give it your weekends.</p>
+            </li>
+            <li>
+              <h3>As a team</h3>
+              <p>Have the argument in the first hour. It’s much harder in week six.</p>
+            </li>
+            <li>
+              <h3>With an AI</h3>
+              <p>It’ll build whatever you give it, fast. Make sure that’s worth building.</p>
+            </li>
+            <li>
+              <h3>In an interview</h3>
+              <p>Practise what they’re really watching: whether you question the brief first.</p>
+            </li>
+          </ul>
+          <div class="figs">
+            <p>
+              <b>66%</b>of developers surveyed use AI coding assistants or agents at work.
+              <a
+                href="https://theregister.com/software/2026/10/10/stack-overflow-survey-finds-devs-hooked-on-ai-but-not-totally-sold-on-its-judgment/5301662"
+                >Stack Overflow, 2026</a
+              >
+            </p>
+            <p>
+              <b>42%</b>of tech professionals dread the whiteboard most in an interview.
+              <a href="https://www.dice.com/recruiting/whiteboard-interviews-absolutely-terrify-tech-pros"
+                >Dice, 2018</a
+              >
+            </p>
+            <p>
+              <b>25,477</b>product manager roles were open worldwide in an average month of 2026.
+              <a href="https://www.mindtheproduct.com/pm-jobs-report-2026-in-review/">Mind the Product</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="more" class="sec">
+        <div class="wrap">
+          <div class="mid"><h2>Two more, also free.</h2></div>
+          <div class="two">
+            <a href="https://prepslate-brief-interrogator.vercel.app/"
+              ><div>
+                <h3>Brief Interrogator</h3>
+                <p>Paste any brief. It hands back the hidden assumptions and the questions worth asking.</p>
+                <span>Question a brief</span>
+              </div>
+              <svg viewBox="0 0 260 180" aria-hidden="true">
+                <g class="m1">
+                  <rect x="10" y="18" width="172" height="130" rx="14" fill="#f6f5f2" />
+                  <path
+                    d="M32 48h118M32 68h128M32 88h84M32 108h104"
+                    stroke="#161514"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    opacity=".8"
+                  />
+                </g>
+                <g class="m2">
+                  <rect x="150" y="66" width="98" height="88" rx="18" fill="#ff8466" />
+                  <path
+                    d="M186 98c0-19 28-17 26 1-1 10-13 9-13 20"
+                    fill="none"
+                    stroke="#161514"
+                    stroke-width="6.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="199" cy="133" r="4.3" fill="#161514" />
+                </g></svg
+            ></a>
+            <a href="https://www.figma.com/community/file/1664338504117716672"
+              ><div>
+                <h3>Figma kit</h3>
+                <p>More than 25 whiteboard components, for when your team already lives in Figma.</p>
+                <span>Open it in Figma</span>
+              </div>
+              <svg viewBox="0 0 260 180" aria-hidden="true">
+                <g class="m1">
+                  <rect x="10" y="22" width="112" height="132" rx="14" fill="#f6f5f2" />
+                  <circle cx="38" cy="52" r="14" fill="#6fb2ff" />
+                  <path
+                    d="M62 46h40M62 60h28M28 86h76M28 104h76M28 122h48"
+                    stroke="#161514"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    opacity=".8"
+                  />
+                </g>
+                <g class="m2">
+                  <rect x="136" y="40" width="114" height="104" rx="14" fill="#f6f5f2" />
+                  <path d="M193 52v80M148 92h90" stroke="#161514" stroke-width="2.5" />
+                  <rect x="152" y="58" width="30" height="24" rx="6" fill="#ffcb1f" />
+                  <rect x="204" y="102" width="30" height="24" rx="6" fill="#5fce82" />
+                  <rect x="206" y="58" width="28" height="22" rx="6" fill="#ab8dff" />
+                </g></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="sec" style="padding-top: 0">
+        <div class="wrap" id="faq">
+          <div>
+            <h2>Fair questions.</h2>
+            <p class="by">
+              Made by Srinivas Elangovan, a product designer in Bengaluru, who built it by directing Claude
+              rather than writing the code. <a href="https://srinivas.design">See his work</a>
+            </p>
+          </div>
+          <div>
+            <details open>
+              <summary>What does it cost?</summary>
+              <p>Nothing. There’s no sign-up either. Open a board and start.</p>
+            </details>
+            <details>
+              <summary>Where does my board go?</summary>
+              <p>
+                It stays in your browser until you take it with you, as text for your AI, Markdown, a PDF or a
+                picture.
+              </p>
+            </details>
+            <details>
+              <summary>Can my team join from their own laptops?</summary>
+              <p>
+                Not yet. For now you share one screen and rate in turn, and each rating stays hidden until the
+                last person’s done.
+              </p>
+            </details>
+            <details>
+              <summary>Does AI fill in the board for me?</summary>
+              <p>
+                No. The board asks questions and you answer them. An idea you didn’t think through is just a
+                tidier guess.
+              </p>
+            </details>
+            <details>
+              <summary>Isn’t this what Miro and FigJam do?</summary>
+              <p>
+                They’re great for getting everything on a wall. PrepSlate is for the next step: finding out
+                which of it you’d bet on.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section id="end" class="dark">
+      <div class="wrap mid">
+        <h2>How sure are you?</h2>
+        <p class="lead">Free, no sign-up, and it opens on a worked example.</p>
+        <a class="btn w" href="https://prepslate.vercel.app/">Open a board</a>
+      </div>
+      <img
+        src="assets/ratings.webp"
+        width="2000"
+        height="717"
+        alt="Five blocks in a row, from a clear glass one marked Guess to a solid yellow one marked Certain"
+      />
+    </section>
+    <footer class="dark">
+      <div class="wrap">
+        <span>© 2026 PrepSlate</span><a href="mailto:prepslatee@gmail.com">prepslatee@gmail.com</a
+        ><a href="https://tally.so/r/Pd6q2P">Give feedback</a
+        ><a href="https://srinivas.design">srinivas.design</a
+        ><a href="https://github.com/cmd-z-rini">GitHub</a>
+      </div>
+    </footer>
+
+    <!-- scripts -->
+  </body>
+</html>

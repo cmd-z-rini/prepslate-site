@@ -1,0 +1,375 @@
+nav {
+  position: fixed;
+  z-index: 20;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 99px;
+  background: #fffffff0;
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    0 0 0 1px #16151412,
+    0 10px 30px -14px #0003;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+nav a {
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 13px;
+  border-radius: 99px;
+}
+nav a:not(.btn):not(.logo):hover {
+  background: #1615140d;
+}
+.logo {
+  gap: 9px;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  padding: 0 18px 0 0 !important;
+}
+nav .btn {
+  min-height: 44px;
+  font-size: 15px;
+  padding: 0 18px;
+  margin-left: 8px;
+}
+#film {
+  position: relative;
+  background: var(--bg);
+  --soft: #6b675f;
+  transition: color 0.35s;
+}
+#film.night {
+  color: #fff;
+  --soft: #b1ada4;
+}
+#hold {
+  position: absolute;
+  inset: 0;
+}
+#stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  background: var(--bg);
+  overflow: hidden;
+}
+#stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stage img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 48%;
+  object-fit: cover;
+  object-position: center top;
+}
+#stage.on canvas {
+  opacity: 1;
+}
+#stage.on img {
+  display: none;
+}
+.ch {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  height: calc(var(--h) * 100vh);
+}
+.ch > div {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 var(--pad);
+}
+.ch .lead {
+  transition: color 0.35s;
+}
+.top > div {
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(96px, 13.5vh, 140px);
+}
+.top .lead {
+  max-width: 33em;
+}
+.top h2 {
+  font-size: clamp(34px, 4.4vw, 64px);
+}
+.hero > div {
+  padding-top: clamp(98px, 14.5vh, 160px);
+  gap: 20px;
+}
+.hero h1 {
+  max-width: 10.5em;
+}
+.hero .go {
+  margin-top: 4px;
+  justify-content: center;
+}
+.side > div {
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: max(var(--pad), calc((100vw - var(--wide)) / 2));
+  width: min(43vw, 720px);
+}
+.side h2 {
+  font-size: clamp(34px, 4.1vw, 62px);
+}
+.side .lead {
+  max-width: 25em;
+}
+.ch a,
+.ch button {
+  pointer-events: auto;
+}
+.scale {
+  display: flex;
+  gap: 6px;
+}
+.scale .note {
+  min-width: 92px;
+  padding: 9px 14px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.2;
+  box-shadow: none !important;
+}
+.gap {
+  width: 100%;
+  max-width: 390px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow:
+    0 0 0 1px #1615140f,
+    0 30px 60px -34px #0006;
+  margin-top: 8px;
+}
+.gap .claim {
+  background: var(--coral);
+  border-radius: 12px;
+  padding: 15px 16px;
+  font-size: clamp(18px, 1.4vw, 21px);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.gap .st {
+  padding: 15px 4px 14px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.gap .btn {
+  min-height: 46px;
+}
+.gap small {
+  display: block;
+  padding: 12px 4px 0;
+  font-size: 14px;
+  color: #6b675f;
+}
+.cast {
+  display: flex;
+  gap: 20px;
+  font-weight: 550;
+  font-size: 17px;
+}
+.cast li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.cast b {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+#rail {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+#rail.on {
+  opacity: 1;
+  visibility: visible;
+}
+#rail button {
+  border: 0;
+  background: none;
+  height: 44px;
+  padding: 0 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 550;
+  color: inherit;
+  white-space: nowrap;
+}
+#rail i {
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.22;
+  transition:
+    opacity 0.3s,
+    width 0.3s;
+}
+#rail span {
+  max-width: 0;
+  overflow: hidden;
+  transition:
+    max-width 0.35s,
+    margin 0.35s;
+}
+#rail [aria-current] i {
+  opacity: 1;
+  width: 34px;
+}
+#rail [aria-current] span {
+  max-width: 90px;
+  margin-left: 8px;
+}
+#rail button:hover i {
+  opacity: 0.6;
+}
+#rail .was i {
+  opacity: 0.5;
+}
+#tag {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 99px;
+  padding: 8px 15px;
+  font-size: 15px;
+  font-weight: 550;
+  transform: translate(-50%, calc(-100% - 18px)) scale(0.7);
+  opacity: 0;
+  transition: 0.18s;
+}
+#tag.on {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 18px));
+}
+/* with 3D on, chapters hold longer and cross-fade, so text never slides across the scene */
+#film.on .ch {
+  height: calc((var(--h) + 0.7) * 100vh);
+  margin-bottom: -70vh;
+}
+#film.on .ch:last-of-type {
+  height: calc(var(--h) * 100vh);
+  margin-bottom: 0;
+}
+#film.on .off {
+  visibility: hidden;
+}
+@media (max-width: 820px) {
+  #rail span {
+    display: none;
+  }
+  #rail {
+    bottom: 6px;
+  }
+  .nl {
+    display: none !important;
+  }
+  nav {
+    left: 14px;
+    right: 14px;
+    transform: none;
+    justify-content: space-between;
+  }
+  .side > div {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 92px var(--pad) 0;
+    gap: 13px;
+    align-items: center;
+    text-align: center;
+  }
+  .top > div,
+  .hero > div {
+    padding-top: 92px;
+    gap: 13px;
+  }
+  .hero > div {
+    padding-top: 104px;
+  }
+  .ch .lead {
+    font-size: 16.5px;
+  }
+  .gap {
+    padding: 12px;
+    margin-top: 0;
+  }
+  .gap .claim {
+    padding: 11px 14px;
+    font-size: 17px;
+  }
+  .gap .st {
+    padding: 10px 4px;
+    font-size: 16px;
+  }
+  .gap small {
+    padding-top: 8px;
+  }
+  .scale {
+    gap: 4px;
+    width: 100%;
+  }
+  .scale .note {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 2px;
+    font-size: 13px;
+  }
+}

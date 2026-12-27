@@ -1,0 +1,28 @@
+{
+  "name": "prepslate-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketing site for PrepSlate, a whiteboard that shows which parts of your idea are guesses, while they're still cheap to fix.",
+  "homepage": "https://github.com/cmd-z-rini/prepslate-site#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cmd-z-rini/prepslate-site.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "format": "prettier --write .",
+    "simulate-fall": "node tools/simulate-fall.js",
+    "render-ratings": "node tools/render-ratings.js"
+  },
+  "devDependencies": {
+    "cannon-es": "^0.20.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "three": "^0.188.0"
+  }
+}

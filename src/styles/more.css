@@ -1,0 +1,111 @@
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  margin-top: clamp(36px, 4.4vw, 64px);
+}
+.two a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  background: #fff;
+  border-radius: clamp(20px, 2.2vw, 32px);
+  padding: clamp(22px, 2.4vw, 36px);
+}
+.two p {
+  color: var(--soft);
+  margin: 8px 0 18px;
+}
+.two span {
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+.two svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.two svg g {
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.two a:hover .m1 {
+  transform: rotate(-4deg);
+}
+.two a:hover .m2 {
+  transform: rotate(4deg) translateY(-5px);
+}
+#faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 40px 6vw;
+  padding-top: 0;
+}
+details {
+  border-top: 1px solid #16151426;
+}
+details:last-of-type {
+  border-bottom: 1px solid #16151426;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 22px 46px 22px 0;
+  font-size: clamp(18px, 1.45vw, 21px);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+  position: relative;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 4px;
+  border: 1.75px dashed var(--ink);
+  transition: 0.25s;
+}
+[open] summary::after {
+  background: var(--ink);
+  border-style: solid;
+}
+details p {
+  padding: 0 46px 24px 0;
+  max-width: 38em;
+  color: var(--soft);
+}
+.by {
+  margin-top: 22px;
+  max-width: 22em;
+  color: var(--soft);
+}
+.by a {
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .two,
+  #faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .two a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .two svg {
+    order: -1;
+    max-width: 220px;
+  }
+}
