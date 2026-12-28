@@ -16,7 +16,8 @@
     "build": "node build.js",
     "format": "prettier --write .",
     "simulate-fall": "node tools/simulate-fall.js",
-    "render-ratings": "node tools/render-ratings.js"
+    "render-ratings": "node tools/render-ratings.js",
+    "render-share-image": "node tools/render-share-image.js"
   },
   "devDependencies": {
     "cannon-es": "^0.20.0",

@@ -116,18 +116,22 @@ const wire = () => {
   $("w1").setAttribute("d", d);
   $("w2").setAttribute("d", h);
 };
+// the page is scaled up on big screens, so pointer positions are scaled back down
+const scale = () => box.getBoundingClientRect().width / box.offsetWidth;
 let top = 3;
 N.forEach((n) => {
   let o = null;
   n.addEventListener("pointerdown", (e) => {
-    o = [e.clientX - n.offsetLeft, e.clientY - n.offsetTop];
+    const z = scale();
+    o = [e.clientX / z - n.offsetLeft, e.clientY / z - n.offsetTop, z];
     n.setPointerCapture(e.pointerId);
     n.style.zIndex = ++top;
   });
   n.addEventListener("pointermove", (e) => {
     if (!o) return;
-    n.style.left = Math.max(6, Math.min(box.clientWidth - n.offsetWidth - 6, e.clientX - o[0])) + "px";
-    n.style.top = Math.max(6, Math.min(box.clientHeight - n.offsetHeight - 6, e.clientY - o[1])) + "px";
+    n.style.left = Math.max(6, Math.min(box.clientWidth - n.offsetWidth - 6, e.clientX / o[2] - o[0])) + "px";
+    n.style.top =
+      Math.max(6, Math.min(box.clientHeight - n.offsetHeight - 6, e.clientY / o[2] - o[1])) + "px";
     wire();
   });
   for (const u of ["pointerup", "pointercancel"]) n.addEventListener(u, () => (o = null));

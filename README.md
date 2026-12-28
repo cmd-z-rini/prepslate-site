@@ -2,7 +2,7 @@
 
 The website for PrepSlate, a free whiteboard that shows which parts of your idea are guesses, while they're still cheap to fix.
 
-**[View the site](https://getprepslate.vercel.app)** · **[Open the app](https://prepslate.vercel.app)**
+**[View the site](https://getprepslate.vercel.app)** · **[Open the app](https://prepslate-app.vercel.app)**
 
 ![A phone standing on a tower of coloured blocks, next to the words "You, Priya and Jon have an idea."](docs/preview.webp)
 
@@ -42,6 +42,8 @@ Vercel updates the live site when the change reaches `main`. It shows `public/` 
 | Buttons, tabs and dragging   | `src/scripts/ui.js`    |
 | App screenshots and the font | `src/assets/`          |
 
+If the site moves to a new address, change `getprepslate.vercel.app` near the top of `src/index.html`, or shared links will lose their picture.
+
 ## What's in here
 
 ```
@@ -53,12 +55,13 @@ Vercel updates the live site when the change reaches `main`. It shows `public/` 
 └── vercel.json tells Vercel to show public/
 ```
 
-| Command                  | What it does                                                  |
-| ------------------------ | ------------------------------------------------------------- |
-| `npm run build`          | Makes `public/index.html`                                     |
-| `npm run format`         | Tidies the code with Prettier                                 |
-| `npm run simulate-fall`  | Works out a new fall for the tower                            |
-| `npm run render-ratings` | Makes the closing image again. Needs Google Chrome installed. |
+| Command                      | What it does                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| `npm run build`              | Makes `public/index.html`                                                       |
+| `npm run format`             | Tidies the code with Prettier                                                   |
+| `npm run simulate-fall`      | Works out a new fall for the tower                                              |
+| `npm run render-ratings`     | Makes the closing image again. Needs Google Chrome installed.                   |
+| `npm run render-share-image` | Makes the picture shown when the link is shared. Needs Google Chrome installed. |
 
 ## Credits
 

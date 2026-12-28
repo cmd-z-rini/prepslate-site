@@ -21,6 +21,7 @@
   --stone: #cfc8ba;
   --pad: max(4vw, 18px);
   --wide: 1280px;
+  --z: 1; /* how much larger everything is drawn on big screens */
 }
 * {
   box-sizing: border-box;
@@ -29,7 +30,6 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 90px;
 }
 body {
   margin: 0;
@@ -197,4 +197,33 @@ button {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* big screens: scale the page up, so it fills the space instead of sitting small in the middle */
+@media (min-width: 1800px) and (min-height: 900px) {
+  :root {
+    --z: 1.12;
+  }
+}
+@media (min-width: 2200px) and (min-height: 1150px) {
+  :root {
+    --z: 1.3;
+  }
+}
+@media (min-width: 2900px) and (min-height: 1350px) {
+  :root {
+    --z: 1.55;
+  }
+}
+@media (min-width: 3600px) and (min-height: 1800px) {
+  :root {
+    --z: 2;
+  }
+}
+nav,
+#rail,
+.ch > div > *,
+main,
+#end {
+  zoom: var(--z);
 }
