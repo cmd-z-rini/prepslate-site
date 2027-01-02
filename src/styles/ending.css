@@ -54,3 +54,13 @@ footer a:hover {
 footer span {
   margin-right: auto;
 }
+footer button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+footer button:hover {
+  color: #fff;
+}

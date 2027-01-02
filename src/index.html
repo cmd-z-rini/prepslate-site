@@ -53,7 +53,7 @@
       >
       <a class="nl" href="#inside">Product</a><a class="nl" href="#features">Features</a
       ><a class="nl" href="#who">Who it’s for</a><a class="nl" href="#faq">Questions</a>
-      <a class="btn" href="https://prepslate-app.vercel.app/">Open a board</a>
+      <a class="btn" href="https://prepslate-app.vercel.app/" data-count="open_board_menu">Open a board</a>
     </nav>
     <header id="film">
       <div id="hold">
@@ -73,7 +73,8 @@
             while they’re still cheap to fix.
           </p>
           <div class="go">
-            <a class="btn" href="https://prepslate-app.vercel.app/">Open a board</a
+            <a class="btn" href="https://prepslate-app.vercel.app/" data-count="open_board_top"
+              >Open a board</a
             ><a class="btn l" href="#inside" id="see">See what it’s standing on</a>
           </div>
         </div>
@@ -119,7 +120,8 @@
         <div>
           <h2>Say how sure you are.</h2>
           <p class="lead">
-            The surer you are, the more solid it gets. <span class="live">Press a block to change it.</span>
+            The surer you are, the more solid it gets.
+            <span class="live">Press a block to change it.</span>
           </p>
           <div class="scale" aria-label="The five ratings">
             <span class="note" data-l="1">Guess</span><span class="note" data-l="2">Hunch</span
@@ -150,7 +152,11 @@
             Only what held up goes into the tower. The guesses wait on the ground, marked “ask first”, so
             nobody builds on them by accident.
           </p>
-          <div class="go"><a class="btn" href="https://prepslate-app.vercel.app/">Open a board</a></div>
+          <div class="go">
+            <a class="btn" href="https://prepslate-app.vercel.app/" data-count="open_board_story"
+              >Open a board</a
+            >
+          </div>
         </div>
       </section>
     </header>
@@ -435,7 +441,7 @@ People will pay for this.</textarea>
         <div class="wrap">
           <div class="mid"><h2>Two more, also free.</h2></div>
           <div class="two">
-            <a href="https://prepslate-brief-interrogator.vercel.app/"
+            <a href="https://prepslate-brief-interrogator.vercel.app/" data-count="open_brief_interrogator"
               ><div>
                 <h3>Brief Interrogator</h3>
                 <p>Paste any brief. It hands back the hidden assumptions and the questions worth asking.</p>
@@ -464,7 +470,7 @@ People will pay for this.</textarea>
                   <circle cx="199" cy="133" r="4.3" fill="#161514" />
                 </g></svg
             ></a>
-            <a href="https://www.figma.com/community/file/1664338504117716672"
+            <a href="https://www.figma.com/community/file/1664338504117716672" data-count="open_figma_kit"
               ><div>
                 <h3>Figma kit</h3>
                 <p>More than 25 whiteboard components, for when your team already lives in Figma.</p>
@@ -499,7 +505,8 @@ People will pay for this.</textarea>
             <h2>Fair questions.</h2>
             <p class="by">
               Made by Srinivas Elangovan, a product designer in Bengaluru, who built it by directing Claude
-              rather than writing the code. <a href="https://srinivas.design">See his work</a>
+              rather than writing the code.
+              <a href="https://srinivas.design">See his work</a>
             </p>
           </div>
           <div>
@@ -544,7 +551,7 @@ People will pay for this.</textarea>
       <div class="wrap mid">
         <h2>How sure are you?</h2>
         <p class="lead">Free, no sign-up, and it opens on a worked example.</p>
-        <a class="btn w" href="https://prepslate-app.vercel.app/">Open a board</a>
+        <a class="btn w" href="https://prepslate-app.vercel.app/" data-count="open_board_end">Open a board</a>
       </div>
       <img
         src="assets/ratings.webp"
@@ -556,9 +563,10 @@ People will pay for this.</textarea>
     <footer class="dark">
       <div class="wrap">
         <span>© 2026 PrepSlate</span><a href="mailto:prepslatee@gmail.com">prepslatee@gmail.com</a
-        ><a href="https://tally.so/r/Pd6q2P">Give feedback</a
+        ><a href="https://tally.so/r/Pd6q2P" data-count="give_feedback">Give feedback</a
         ><a href="https://srinivas.design">srinivas.design</a
-        ><a href="https://github.com/cmd-z-rini">GitHub</a>
+        ><a href="https://github.com/cmd-z-rini">GitHub</a
+        ><button type="button" id="analytics">Turn off analytics</button>
       </div>
     </footer>
 

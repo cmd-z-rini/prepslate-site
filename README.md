@@ -13,6 +13,7 @@ The page tells one story as you scroll. Three people build an app on a tower of 
 - **3D story:** made with three.js and driven by scrolling. The fall is a real physics simulation, worked out ahead of time so it plays the same for everyone.
 - **One file:** fonts, images, styles and scripts are all inside `public/index.html`, so nothing can fail to load.
 - **Works without 3D:** if a device can't show it, a still image and the same words take its place.
+- **Analytics:** Google Analytics loads last, and visitors can turn it off from the footer. It sets no cookies in Europe, where the law asks for permission first.
 - **Reduced motion:** people who turn animations off get still scenes instead.
 
 ## Run it on your computer
@@ -34,15 +35,16 @@ Then open `public/index.html` in your browser.
 
 Vercel updates the live site when the change reaches `main`. It shows `public/` as it is and builds nothing itself.
 
-| To change                    | Edit                   |
-| ---------------------------- | ---------------------- |
-| Words and sections           | `src/index.html`       |
-| Colours, spacing and type    | `src/styles/`          |
-| The 3D story                 | `src/scripts/story.js` |
-| Buttons, tabs and dragging   | `src/scripts/ui.js`    |
-| App screenshots and the font | `src/assets/`          |
+| To change                    | Edit                       |
+| ---------------------------- | -------------------------- |
+| Words and sections           | `src/index.html`           |
+| Colours, spacing and type    | `src/styles/`              |
+| The 3D story                 | `src/scripts/story.js`     |
+| Buttons, tabs and dragging   | `src/scripts/ui.js`        |
+| What gets counted            | `src/scripts/analytics.js` |
+| App screenshots and the font | `src/assets/`              |
 
-If the site moves to a new address, change `getprepslate.vercel.app` near the top of `src/index.html`, or shared links will lose their picture.
+If the site moves to a new address, change `getprepslate.vercel.app` near the top of `src/index.html`, or shared links will lose their picture. Change it in `src/scripts/analytics.js` too, or visits will stop being counted.
 
 ## What's in here
 
